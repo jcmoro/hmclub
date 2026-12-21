@@ -9,8 +9,8 @@
 Squad, skills, arena, economy, staff, training and fixtures in one place.<br>
 Free, read-only, and nothing leaves your device.
 
-![Tests](https://img.shields.io/badge/tests-567%20passing-2e7d32?style=flat)
-![Architecture](https://img.shields.io/badge/architecture%20rules-34-2e7d32?style=flat)
+![Tests](https://img.shields.io/badge/tests-756%20passing-2e7d32?style=flat)
+![Architecture](https://img.shields.io/badge/architecture%20rules-48-2e7d32?style=flat)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?style=flat&logo=kotlin&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?style=flat&logo=android&logoColor=white)
 ![iOS](https://img.shields.io/badge/iOS-arm64-000000?style=flat&logo=apple&logoColor=white)
@@ -98,7 +98,7 @@ flowchart LR
     style D fill:#e2f3c8,stroke:#587e1b
 ```
 
-That is not a diagram of good intentions. **34 architecture rules** run with the test suite and fail
+That is not a diagram of good intentions. **48 architecture rules** run with the test suite and fail
 the build with file and line if the domain reaches for a framework, if one context reaches into
 another, or if a screen carries a hardcoded string.
 
@@ -106,8 +106,8 @@ another, or if a screen carries a hardcoded string.
 
 | | |
 |---|---|
-| **567 tests** | on the JVM, on Android and on the iOS simulator |
-| **34 architecture rules** | Konsist, run as tests, no exceptions list |
+| **756 tests** | on the JVM, on Android and on the iOS simulator |
+| **48 architecture rules** | Konsist, run as tests, no exceptions list |
 | **13 CHPP files** | each with its own version and its own cache lifetime |
 | **1 gate** | `make ci` runs the whole pipeline locally, and nothing opens a pull request unless it is green |
 | **0 warnings** | a Kotlin warning fails the build; ktlint guards the style |
