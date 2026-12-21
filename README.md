@@ -132,9 +132,39 @@ the fix re-derives the whole history instead of leaving bad numbers frozen in a 
 Three bugs in a previous version came from a fixture and the code agreeing on the same wrong
 assumption; real answers from Hattrick are what the tests read now.
 
-**Failures report themselves.** If the app crashes, or Hattrick sends something it cannot read, it
-opens an issue in this repository on its own — with the class, the line and the phone model, and
-with nothing about your club, your players or your token.
+**Failures wait for you.** If the app crashes, or Hattrick sends something it cannot read, it writes
+a diagnostic note on the phone and keeps it there. Sending it is your call: the app opens the issue
+form of this repository in your browser with the text already filled in, you read exactly what goes
+out, and you open the issue from your own GitHub account. The note carries the class, the line and
+the phone model, and nothing about your club, your players or your token.
+
+## Security
+
+**One value travels in the package, and it is the only one.** Whatever an app can read, anyone
+holding the package can read too. The CHPP consumer key has to be there, because without a server
+there is nowhere else for it to live, and that is accepted in writing. The GitHub token that once sent
+failure notes did have an alternative, so it was taken out. An architecture rule fails the build if
+anything else is compiled into the package.
+
+**OAuth is checked at both ends.** Requests are signed with OAuth 1.0a, verified against the
+published test vectors, with a nonce from a cryptographic generator. A return to the app only counts,
+whether it grants or denies, if it carries the request token of the authorisation in progress; any
+other return is ignored.
+
+**Answers have a ceiling.** Responses from Hattrick and from the OAuth endpoints are read as a
+stream and cut at 5 MiB, and every request gives up after 60 seconds, so a malformed, hostile or
+stalled answer cannot exhaust the phone's memory or hang the app.
+
+**What goes into the build is pinned.** The workflow token is read-only by default. Every GitHub
+Action is pinned to the commit of a published tag, Gradle dependencies are checked against
+verification metadata, and the wrapper distribution against its checksum.
+
+**What ships is scanned.** The runtime dependencies of the release build are locked, and
+osv-scanner checks them for known vulnerabilities on every pull request; nothing merges until it
+passes. Dependabot proposes updates monthly, and its pull requests are never merged automatically.
+
+**The rules guard themselves.** Each of these decisions came out of a security review of the app,
+and each is backed by a test or an architecture rule that fails if it is undone.
 
 ---
 
