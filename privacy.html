@@ -13,7 +13,7 @@
 <header>
   <img src="logo.webp" alt="Hattrick Manager Club">
   <h1>Privacy policy</h1>
-  <p class="sub">Hattrick Manager Club (mobile) · last updated 10 September 2026 · <a href="privacidad.html">Español</a></p>
+  <p class="sub">Hattrick Manager Club (mobile) · last updated 21 December 2026 · <a href="privacidad.html">Español</a></p>
 </header>
 
 <main class="wrap">
@@ -59,7 +59,7 @@
   <h2>When the app breaks</h2>
   <p>When the app closes with an error, or when Hattrick sends a document this app cannot read, it writes a short diagnostic note in its own storage. <strong>The note stays on your phone until you decide to send it.</strong> The app offers it to you in the menu, with how many are waiting, and if you choose to send one it opens your browser on the issue form at <a href="https://github.com/jcmoro/hmclub/issues">github.com/jcmoro/hmclub/issues</a> with the text already filled in, so you read exactly what is going to be sent before it is sent, and the issue is opened by you, from your own GitHub account. This exists for one reason: so that a failure gets fixed instead of going unnoticed.</p>
   <p>Until the 6th of September 2026 the app sent those notes by itself, with a token of its own that travelled inside the installable package. It no longer does, and the token is gone: nothing leaves your phone unless you ask for it.</p>
-  <p>The note carries the class of the error, the first line of its message cut to 200 characters, the line of this app's own code where it happened, the app version, the Android version and the phone model.</p>
+  <p>When the app closes with an error, the note carries the class of the error and the line of this app's own code where it happened, but not the error's message. When Hattrick sends a document the app cannot read, or a request is refused or does not complete, it carries one line saying what went wrong, cut to 200 characters: the file and version asked for, the HTTP status, or the error text Hattrick itself returned. Every note also carries the app version, the Android version and the phone model.</p>
   <p>It carries none of your Hattrick data. No team names, no player names, no fixtures, no amounts, no access token, and nothing that identifies you or your Hattrick account. The note says so in its own last line, so that anyone reading the issue can check.</p>
   <p><strong>These reports are public</strong>, because the repository where the app is fixed is public. GitHub, Inc. receives and stores them under its own terms.</p>
   <p>The same failure is noted once. There is nothing to turn off: nothing is sent unless you send it, and a note nobody sends is deleted after thirty days.</p>
